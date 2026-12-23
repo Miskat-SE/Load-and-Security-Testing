@@ -138,7 +138,7 @@ npx lighthouse http://localhost:3000 --preset=desktop \
 2. **Main thread blocked (TBT 240 ms, TTI 6.6 s):** evidence — `total-blocking-time` 240 ms, `max-potential-fid` 170 ms। User effect — load-এর সময় tap/scroll কাজ করে না মনে হয়। Fix — long task ভাঙা, script defer করা।
 3. **Image-এ width/height নেই (`unsized-images`):** evidence — ১৬টা product image-এর কোনোটাতেই explicit width/height নেই। User effect — layout shift + বেশি data খরচ। Fix — প্রতিটা image-এ width/height দেওয়া, AVIF/WebP serve করা।
 
-📁 **Output file:** `lighthouse/lighthouse-mobile-run1.html` (+ run2, run3, desktop)।
+📁 **Output file:** `part-a-lighthouse-performance/lighthouse-mobile-run1.html` (+ run2, run3, desktop)।
 
 ---
 
@@ -170,7 +170,7 @@ axe DevTools extension-এর ভিতরে যে engine চলে (**axe-cor
 - **moderate — `region`:** search-area কোনো landmark-এর ভিতরে নেই।
 - **minor — `image-redundant-alt`:** image-এর alt পাশের লেখার সাথে একই।
 
-📁 **Output:** `accessibility/axe-home.json`, `accessibility/axe-login.json`
+📁 **Output:** `part-b-accessibility-wcag/axe-home.json`, `part-b-accessibility-wcag/axe-login.json`
 
 ## B-অংশ ২: Manual checks (হাতে করা)
 
@@ -193,14 +193,14 @@ axe DevTools extension-এর ভিতরে যে engine চলে (**axe-cor
 2. Product tile-এ focus ring খুব হালকা (outline auto 1px), toolbar button-এ 3px — inconsistent।
 3. Product dialog-এর `role="dialog"`-এ `aria-label` নেই (axe-ও এটা ধরেছে — `aria-dialog-name`), তাই screen reader বলে না যে dialog খুলেছে।
 
-📁 **Output:** `accessibility/b2-keyboard-journey-dialog.png`
+📁 **Output:** `part-b-accessibility-wcag/b2-keyboard-journey-dialog.png`
 
 ### ✅ B3 — টেবিল থেকে আরও দুইটা manual check:
 
 **(ক) Zoom to 200%:**
 🖱️ Browser zoom `Cmd` + `+` চেপে 200% করুন।
 - **Result: PASS** — কোনো horizontal scrollbar আসেনি, search + ৭টা nav button + ১৬টা product card সব দেখা যায়, কিছুই viewport ছাড়িয়ে যায়নি।
-- 📁 `accessibility/b3-zoom-200pct.png`
+- 📁 `part-b-accessibility-wcag/b3-zoom-200pct.png`
 
 **(খ) Product image alt text:**
 - ১৬টা product image-এর সবগুলোতে meaningful `alt` আছে (যেমন `alt="Apple Juice (1000ml)"`) — কোনোটা খালি নয়। ✅
@@ -286,7 +286,7 @@ Script-এ **threshold** সেট করা আছে (এগুলো pass/fai
 ### ✅ C4 — এক কম্পিউটারে দুটোই চলার সীমাবদ্ধতা:
 k6 (load generator) আর Juice Shop (test target) **একই MacBook-এ** চলেছে, একই CPU/RAM/loopback share করে। তাই: (১) 200 user-এ কিছু "slowness" আসলে দুই process-এর মধ্যে CPU-র কাড়াকাড়ি, server-এর আসল limit নয়; (২) loopback network-এ latency ~0, তাই এই time বাস্তব internet user-এর চেয়ে অনেক ভালো; (৩) এক laptop distributed rig-এর মতো connection বানাতে পারে না। তাই এই সংখ্যা profile-গুলোর মধ্যে **তুলনার** জন্য ভালো, কিন্তু production capacity-র absolute মান নয়।
 
-📁 **Output:** `load-test/shop-test.js`, `load-test/load-report.html`, `stress-report.html`, `spike-report.html`
+📁 **Output:** `part-c-load-stress-k6/shop-test.js`, `part-c-load-stress-k6/load-report.html`, `stress-report.html`, `spike-report.html`
 
 ---
 
@@ -319,7 +319,7 @@ ZAP-কে proxy হিসেবে চালিয়ে একটা browser �
 
 Medium alert: Cross-Domain Misconfiguration (CORS), Session ID in URL Rewrite, CSP Header Not Set, Missing Anti-clickjacking Header, Application Error Disclosure।
 
-📁 **Output:** `zap/zap-passive-report.html`, `zap/passive-alerts.json`
+📁 **Output:** `part-d-security-zap/zap-passive-report.html`, `part-d-security-zap/passive-alerts.json`
 
 ## D-অংশ ২: Limited active scan
 
@@ -364,7 +364,7 @@ Active scan-এর পর **১৪ ধরনের** alert (আগে ছিল 
 
 👉 **যে ধরনের flaw automated scan সাধারণত miss করে: Broken Access Control / business-logic (A01)।** Scanner দেখে একটা request-এ সন্দেহজনক response আসে কিনা, কিন্তু "কে কী করার অনুমতি পাওয়া উচিত" বোঝে না। তাই user A, user B-এর basket দেখতে পারছে কিনা, সাধারণ user admin function-এ ঢুকতে পারছে কিনা — এসব logic flaw মানুষকেই ধরতে হয়।
 
-📁 **Output:** `zap/zap-active-report.html`, `zap/active-scan-alerts.json`
+📁 **Output:** `part-d-security-zap/zap-active-report.html`, `part-d-security-zap/active-scan-alerts.json`
 
 ---
 
@@ -372,10 +372,10 @@ Active scan-এর পর **১৪ ধরনের** alert (আগে ছিল 
 
 একটা zip-এ যা জমা দেওয়া হলো:
 - ☑ completed table + answer সহ রিপোর্ট → `REPORT.md`
-- ☑ একটা Lighthouse report → `lighthouse/` (+ আরও কয়েকটা)
-- ☑ axe result-এর screenshot/JSON → `accessibility/`
-- ☑ `shop-test.js` + load test HTML report → `load-test/`
-- ☑ ZAP HTML report → `zap/`
+- ☑ একটা Lighthouse report → `part-a-lighthouse-performance/` (+ আরও কয়েকটা)
+- ☑ axe result-এর screenshot/JSON → `part-b-accessibility-wcag/`
+- ☑ `shop-test.js` + load test HTML report → `part-c-load-stress-k6/`
+- ☑ ZAP HTML report → `part-d-security-zap/`
 - ☑ computer model, OS, RAM, Juice Shop option → `SYSTEM-INFO.txt`
 
 **Zip:** `Jannatul-Miskat-Chowdhury-Lab-Submission.zip`

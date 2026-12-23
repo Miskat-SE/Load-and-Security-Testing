@@ -23,7 +23,7 @@
 
 # Part A — Lighthouse analysis
 
-Home page audited three times in **Mobile** mode and once in **Desktop** mode (Navigation mode; categories Performance, Accessibility, Best Practices, SEO). Reports are in `lighthouse/`.
+Home page audited three times in **Mobile** mode and once in **Desktop** mode (Navigation mode; categories Performance, Accessibility, Best Practices, SEO). Reports are in `part-a-lighthouse-performance/`.
 
 ## A1 / A2 — Scores and metrics
 
@@ -64,7 +64,7 @@ Home page audited three times in **Mobile** mode and once in **Desktop** mode (N
 
 # Part B — Accessibility testing
 
-Automated scan with the axe-core engine (WCAG 2.0/2.1 A & AA + best-practice rules); manual checks by keyboard and zoom. Raw axe output in `accessibility/axe-home.json` and `axe-login.json`.
+Automated scan with the axe-core engine (WCAG 2.0/2.1 A & AA + best-practice rules); manual checks by keyboard and zoom. Raw axe output in `part-b-accessibility-wcag/axe-home.json` and `axe-login.json`.
 
 ## B1 — Automated scan, issues by severity (number of rules violated / instances)
 
@@ -101,7 +101,7 @@ Performed start to finish with synthesized keystrokes, no mouse:
 
 ## B3 — Two further manual checks
 
-**Zoom to 200%.** Reflowed the home page to a 200% equivalent viewport. Result: **passes** — no horizontal scrollbar appeared, the search, the 7 navigation buttons and all 16 product cards stayed visible and usable, and no element overflowed the viewport (checked programmatically: `scrollWidth == clientWidth`, zero overflowing elements). Screenshot: `accessibility/b3-zoom-200pct.png`. (WCAG 1.4.10 Reflow — pass.)
+**Zoom to 200%.** Reflowed the home page to a 200% equivalent viewport. Result: **passes** — no horizontal scrollbar appeared, the search, the 7 navigation buttons and all 16 product cards stayed visible and usable, and no element overflowed the viewport (checked programmatically: `scrollWidth == clientWidth`, zero overflowing elements). Screenshot: `part-b-accessibility-wcag/b3-zoom-200pct.png`. (WCAG 1.4.10 Reflow — pass.)
 
 **Product image alternative text.** All 16 product images carry meaningful `alt` text (e.g. `alt="Apple Juice (1000ml)"`); none are empty. So the *presence* of alt text passes. Two caveats: axe flags these same images as `image-redundant-alt` (the alt duplicates the visible product name beside it), and **0 of 16 images declare `width`/`height`** (ties back to the Lighthouse `unsized-images` finding).
 
@@ -115,7 +115,7 @@ Lighthouse reported an accessibility score of **87 (mobile) / 92 (desktop)** and
 
 # Part C — Load and stress testing (k6)
 
-Script: `load-test/shop-test.js` (the manual's script, with a **spike** profile added for C3). Each iteration GETs the home page and the product search and checks both. HTML dashboard reports: `load-report.html`, `stress-report.html`, `spike-report.html`. Thresholds: `http_req_failed < 1%`, `http_req_duration p(95) < 500 ms`, `checks > 99%`.
+Script: `part-c-load-stress-k6/shop-test.js` (the manual's script, with a **spike** profile added for C3). Each iteration GETs the home page and the product search and checks both. HTML dashboard reports: `load-report.html`, `stress-report.html`, `spike-report.html`. Thresholds: `http_req_failed < 1%`, `http_req_duration p(95) < 500 ms`, `checks > 99%`.
 
 ## C1 — Smoke test
 
@@ -152,7 +152,7 @@ k6 (the load generator) and Juice Shop (the system under test) ran on the **same
 
 # Part D — Vulnerability testing (ZAP 2.17.1)
 
-ZAP ran as a proxy; a browser was driven through it to register a test account, log in, search, open a product and add items to the basket (exploration screenshot in `accessibility/exploration-basket.png`). Then the site was added to a context, mode set to **Protected**, the **AJAX Spider** run, and a 5-minute-capped **Active Scan** run against the context only. Reports: `zap/zap-passive-report.html` (passive) and `zap/zap-active-report.html` (after active scan). Raw alerts: `zap/passive-alerts.json`, `zap/active-scan-alerts.json`.
+ZAP ran as a proxy; a browser was driven through it to register a test account, log in, search, open a product and add items to the basket (exploration screenshot in `part-b-accessibility-wcag/exploration-basket.png`). Then the site was added to a context, mode set to **Protected**, the **AJAX Spider** run, and a 5-minute-capped **Active Scan** run against the context only. Reports: `part-d-security-zap/zap-passive-report.html` (passive) and `part-d-security-zap/zap-active-report.html` (after active scan). Raw alerts: `part-d-security-zap/passive-alerts.json`, `part-d-security-zap/active-scan-alerts.json`.
 
 > One operational note for reproducibility: the active scan's DOM-XSS rule (40026) tries to launch a browser that the headless ZAP container does not provide, which hung the scan on the first attempt. I disabled that one rule and re-ran; the scan then completed in ~65 s. All other active rules ran normally.
 
