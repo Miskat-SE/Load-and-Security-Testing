@@ -1,5 +1,5 @@
 Lab: Web Performance, Load and Security Testing (MITE 434)
-Tester: Jannatul Miskat Chowdhury
+Tester: Jannatul Mishkat Choudhury (ID: 2405207)
 
 Computer model : Apple MacBook Air (Mac17,3)
 Processor      : Apple M5 (10-core: 4 performance + 6 efficiency)

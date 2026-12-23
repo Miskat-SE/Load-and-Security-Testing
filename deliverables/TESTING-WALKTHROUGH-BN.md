@@ -1,7 +1,7 @@
 # টেস্টিং ওয়াকথ্রু (Step-by-Step) — Web Performance, Load ও Security Testing
 
 **কোর্স:** MITE 434 — Software Quality Assurance and Testing
-**টেস্টার:** Jannatul Miskat Chowdhury
+**টেস্টার:** Jannatul Mishkat Choudhury (ID: 2405207)
 **তারিখ:** ৬ ডিসেম্বর ২০২৬
 **টেস্ট সাইট:** OWASP Juice Shop v20.5.0 → `http://localhost:3000`
 
@@ -378,7 +378,7 @@ Active scan-এর পর **১৪ ধরনের** alert (আগে ছিল 
 - ☑ ZAP HTML report → `part-d-security-zap/`
 - ☑ computer model, OS, RAM, Juice Shop option → `SYSTEM-INFO.txt`
 
-**Zip:** `Jannatul-Miskat-Chowdhury-Lab-Submission.zip`
+**Zip:** `Jannatul-Mishkat-Choudhury-Lab-Submission.zip`
 
 ---
 

@@ -1,7 +1,7 @@
 # Web Performance, Load and Security Testing — Lab Report
 
 **Course:** MITE 434: Software Quality Assurance and Testing
-**Tester:** Jannatul Miskat Chowdhury
+**Tester:** Jannatul Mishkat Choudhury (ID: 2405207)
 **Date:** 6 December 2026
 **Sample site:** OWASP Juice Shop v20.5.0 at `http://localhost:3000`
 

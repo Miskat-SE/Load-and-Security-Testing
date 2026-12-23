@@ -15,7 +15,7 @@
 
 | | |
 |---|---|
-| **Name** | Jannatul Miskat Chowdhury |
+| **Name** | Jannatul Mishkat Choudhury |
 | **Student ID** | 2405207 |
 | **University** | University of Dhaka |
 | **Program** | Masters in Information Technology |
@@ -51,7 +51,7 @@ Load-and-Security-Testing/
 │   Security Testing.pdf
 ├── Testing-Walkthrough-MITE434.pdf                   ← Walkthrough, exported to PDF for submission
 ├── Testing-Walkthrough-MITE434-Report.pdf            ← Final report, exported to PDF for submission
-├── Jannatul-Miskat-Chowdhury-Lab-Submission.zip      ← Complete, zipped submission bundle
+├── Jannatul-Mishkat-Choudhury-Lab-Submission.zip      ← Complete, zipped submission bundle
 │
 └── deliverables/
     │

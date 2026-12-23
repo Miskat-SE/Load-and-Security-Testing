@@ -2,7 +2,7 @@
 
 **Project:** Web Performance, Load & Security Testing — MITE 434
 **Target:** OWASP Juice Shop v20.5.0 (`http://localhost:3000`)
-**Tester:** Jannatul Miskat Chowdhury
+**Tester:** Jannatul Mishkat Choudhury (ID: 2405207)
 **Purpose of this file:** a single, self-contained reference that explains **exactly what was done, in what order, with which command, and what came out of it** — so anyone (including a future you) can re-run the entire lab from a clean machine without needing to read the conversation that produced it.
 
 > 📌 Companion files:
@@ -613,13 +613,13 @@ Map the three verified alerts (SQL Injection, Session ID in URL, CSP Header Miss
 
 ```bash
 cd /path/to/Load-and-Security-Testing
-zip -r -q "Jannatul-Miskat-Chowdhury-Lab-Submission.zip" deliverables -x "*.DS_Store"
-unzip -l "Jannatul-Miskat-Chowdhury-Lab-Submission.zip"   # sanity check the contents
+zip -r -q "Jannatul-Mishkat-Choudhury-Lab-Submission.zip" deliverables -x "*.DS_Store"
+unzip -l "Jannatul-Mishkat-Choudhury-Lab-Submission.zip"   # sanity check the contents
 ```
 
 **🔍 What happens:** everything already organized under `deliverables/` (one sub-folder per Lab Manual Part A–D, plus `REPORT.md`, the Bangla walkthrough, and `SYSTEM-INFO.txt`) gets zipped as-is — no files are copied or duplicated outside that folder, so the zip and the repo are always in sync.
 
-**📤 Output:** [`Jannatul-Miskat-Chowdhury-Lab-Submission.zip`](Jannatul-Miskat-Chowdhury-Lab-Submission.zip) at the repo root — the file to actually hand in.
+**📤 Output:** [`Jannatul-Mishkat-Choudhury-Lab-Submission.zip`](Jannatul-Mishkat-Choudhury-Lab-Submission.zip) at the repo root — the file to actually hand in.
 
 ---
 
