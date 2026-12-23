@@ -1,0 +1,89 @@
+{
+  "url": "http://localhost:3000/#/login",
+  "counts": {
+    "critical": 1,
+    "serious": 1,
+    "moderate": 1,
+    "minor": 1
+  },
+  "totalViolations": 4,
+  "passes": 34,
+  "incomplete": 1,
+  "incompleteIds": [
+    "color-contrast"
+  ],
+  "violations": [
+    {
+      "id": "image-redundant-alt",
+      "impact": "minor",
+      "help": "Alternative text of images should not be repeated as text",
+      "wcag": [],
+      "nodes": 1,
+      "samples": [
+        {
+          "target": "img",
+          "snippet": "<img _ngcontent-ng-c2454644927=\"\" class=\"logo\" alt=\"OWASP Juice Shop\" src=\"assets/public/images/JuiceShop_Logo.png\">",
+          "msg": ""
+        }
+      ]
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "wcag": [
+        "wcag21a",
+        "wcag253"
+      ],
+      "nodes": 6,
+      "samples": [
+        {
+          "target": ".nav-home-button",
+          "snippet": "<button _ngcontent-ng-c2454644927=\"\" mat-button=\"\" routerlink=\"/search\" aria-label=\"Back to homepage\" class=\"mdc-button mat-mdc-button-base buttons nav-home-button mat-mdc-button mat-unthemed\" mat-ripple-loader-uninitial",
+          "msg": "Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": "button[routerlink=\"/basket\"]",
+          "snippet": "<button _ngcontent-ng-c2454644927=\"\" mat-button=\"\" routerlink=\"/basket\" aria-label=\"Show the shopping cart\" class=\"mdc-button mat-mdc-button-base buttons nav-button mat-mdc-button mat-unthemed\" mat-ripple-loader-uninitia",
+          "msg": "Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": "#navbarLanguageButton",
+          "snippet": "<button _ngcontent-ng-c24546...=\"\" id=\"navbarLanguageButton\" mat-button=\"\" aria-label=\"Language selection m...\" mattooltipposition=\"below\" class=\"mdc-button mat-mdc-b...\" mat-ripple-loader-un...=\"\" mat-ripple-loader-cl..",
+          "msg": "Text inside the element is not included in the accessible name"
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodes": 1,
+      "samples": [
+        {
+          "target": "input[type=\"text\"]",
+          "snippet": "<input _ngcontent-ng-c1668053465=\"\" type=\"text\" autocapitalize=\"none\" placeholder=\"\" tabindex=\"-1\" class=\"ng-untouched ng-pristine ng-valid\">",
+          "msg": "Element does not have an implicit (wrapped) <label>"
+        }
+      ]
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "help": "All page content should be contained by landmarks",
+      "wcag": [],
+      "nodes": 1,
+      "samples": [
+        {
+          "target": ".search-area",
+          "snippet": "<div _ngcontent-ng-c2454644927=\"\" class=\"search-area\">",
+          "msg": "Some page content is not contained by landmarks"
+        }
+      ]
+    }
+  ]
+}

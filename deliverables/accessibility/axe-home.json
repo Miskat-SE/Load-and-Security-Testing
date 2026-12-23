@@ -1,0 +1,150 @@
+{
+  "url": "http://localhost:3000/#/",
+  "counts": {
+    "critical": 1,
+    "serious": 2,
+    "moderate": 1,
+    "minor": 2
+  },
+  "totalViolations": 6,
+  "passes": 39,
+  "incomplete": 1,
+  "incompleteIds": [
+    "color-contrast"
+  ],
+  "violations": [
+    {
+      "id": "aria-allowed-role",
+      "impact": "minor",
+      "help": "ARIA role should be appropriate for the element",
+      "wcag": [],
+      "nodes": 16,
+      "samples": [
+        {
+          "target": "app-product:nth-child(1) > mat-card > article > section",
+          "snippet": "<section _ngcontent-ng-c16489...=\"\" mattooltiptouchgestu...=\"off\" tabindex=\"0\" role=\"button\" aria-label=\"Click for more infor...\" mattooltip=\"Click for more infor...\" mattooltipposition=\"above\" class=\"mat-mdc-tooltip-tri",
+          "msg": "ARIA role button is not allowed for given element"
+        },
+        {
+          "target": "app-product:nth-child(2) > mat-card > article > section",
+          "snippet": "<section _ngcontent-ng-c16489...=\"\" mattooltiptouchgestu...=\"off\" tabindex=\"0\" role=\"button\" aria-label=\"Click for more infor...\" mattooltip=\"Click for more infor...\" mattooltipposition=\"above\" class=\"mat-mdc-tooltip-tri",
+          "msg": "ARIA role button is not allowed for given element"
+        },
+        {
+          "target": "app-product:nth-child(3) > mat-card > article > section",
+          "snippet": "<section _ngcontent-ng-c16489...=\"\" mattooltiptouchgestu...=\"off\" tabindex=\"0\" role=\"button\" aria-label=\"Click for more infor...\" mattooltip=\"Click for more infor...\" mattooltipposition=\"above\" class=\"mat-mdc-tooltip-tri",
+          "msg": "ARIA role button is not allowed for given element"
+        }
+      ]
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "wcag": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "nodes": 4,
+      "samples": [
+        {
+          "target": "#cookieconsent\\:desc",
+          "snippet": "<span id=\"cookieconsent:desc\" class=\"cc-message\">",
+          "msg": "Element has insufficient color contrast of 2.67 (foreground color: #e8ecef, background color: #438fff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": ".cc-link",
+          "snippet": "<a aria-label=\"learn more about cookies\" role=\"button\" tabindex=\"0\" class=\"cc-link\" href=\"https://www.youtube.com/watch?v=9PnbKL3wuH4\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">But me wait!</a>",
+          "msg": "Element has insufficient color contrast of 1.61 (foreground color: #67d033, background color: #438fff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": ".cc-btn",
+          "snippet": "<a aria-label=\"dismiss cookie message\" role=\"button\" tabindex=\"0\" class=\"cc-btn cc-dismiss\">Me want it!</a>",
+          "msg": "Element has insufficient color contrast of 2.65 (foreground color: #e8ecef, background color: #50a400, font size: 10.8pt (14.4px), font weight: bold). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    },
+    {
+      "id": "image-redundant-alt",
+      "impact": "minor",
+      "help": "Alternative text of images should not be repeated as text",
+      "wcag": [],
+      "nodes": 17,
+      "samples": [
+        {
+          "target": ".logo",
+          "snippet": "<img _ngcontent-ng-c2454644927=\"\" class=\"logo\" alt=\"OWASP Juice Shop\" src=\"assets/public/images/JuiceShop_Logo.png\">",
+          "msg": ""
+        },
+        {
+          "target": "img[alt=\"Apple Juice (1000ml)\"]",
+          "snippet": "<img _ngcontent-ng-c1648923913=\"\" mat-card-image=\"\" class=\"mat-mdc-card-image mdc-card__media img-thumbnail\" alt=\"Apple Juice (1000ml)\" src=\"assets/public/images/products/apple_juice.jpg\">",
+          "msg": ""
+        },
+        {
+          "target": "img[alt=\"Apple Pomace\"]",
+          "snippet": "<img _ngcontent-ng-c1648923913=\"\" mat-card-image=\"\" class=\"mat-mdc-card-image mdc-card__media img-thumbnail\" alt=\"Apple Pomace\" src=\"assets/public/images/products/apple_pressings.jpg\">",
+          "msg": ""
+        }
+      ]
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "wcag": [
+        "wcag21a",
+        "wcag253"
+      ],
+      "nodes": 9,
+      "samples": [
+        {
+          "target": ".cc-link",
+          "snippet": "<a aria-label=\"learn more about cookies\" role=\"button\" tabindex=\"0\" class=\"cc-link\" href=\"https://www.youtube.com/watch?v=9PnbKL3wuH4\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">But me wait!</a>",
+          "msg": "Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": ".cc-btn",
+          "snippet": "<a aria-label=\"dismiss cookie message\" role=\"button\" tabindex=\"0\" class=\"cc-btn cc-dismiss\">Me want it!</a>",
+          "msg": "Text inside the element is not included in the accessible name"
+        },
+        {
+          "target": ".nav-home-button",
+          "snippet": "<button _ngcontent-ng-c2454644927=\"\" mat-button=\"\" routerlink=\"/search\" aria-label=\"Back to homepage\" class=\"mdc-button mat-mdc-button-base buttons nav-home-button mat-mdc-button mat-unthemed\" mat-ripple-loader-uninitial",
+          "msg": "Text inside the element is not included in the accessible name"
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodes": 1,
+      "samples": [
+        {
+          "target": "input",
+          "snippet": "<input _ngcontent-ng-c1668053465=\"\" type=\"text\" autocapitalize=\"none\" placeholder=\"\" tabindex=\"-1\" class=\"ng-untouched ng-pristine ng-valid\">",
+          "msg": "Element does not have an implicit (wrapped) <label>"
+        }
+      ]
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "help": "All page content should be contained by landmarks",
+      "wcag": [],
+      "nodes": 1,
+      "samples": [
+        {
+          "target": ".search-area",
+          "snippet": "<div _ngcontent-ng-c2454644927=\"\" class=\"search-area\">",
+          "msg": "Some page content is not contained by landmarks"
+        }
+      ]
+    }
+  ]
+}
